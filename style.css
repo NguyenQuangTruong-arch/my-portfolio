@@ -1,0 +1,420 @@
+/* Variables for the color palette (Brittany Chiang Theme) */
+:root {
+    --navy: #0a192f;
+    --light-navy: #112240;
+    --lightest-navy: #233554;
+    --slate: #8892b0;
+    --light-slate: #a8b2d1;
+    --lightest-slate: #ccd6f6;
+    --white: #e6f1ff;
+    --green: #64ffda;
+    --font-main: 'Inter', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--navy);
+    color: var(--slate);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 12px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--lightest-navy);
+    border-radius: 10px;
+    border: 3px solid var(--navy);
+}
+
+/* Typography Helpers */
+h1, h2, h3, h4 {
+    color: var(--lightest-slate);
+    font-weight: 600;
+}
+
+.green-text {
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 16px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--green);
+    transition: 0.3s;
+}
+
+section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 100px 50px;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    position: fixed;
+    width: 100%;
+    background: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+    top: 0;
+}
+
+.logo {
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: bold;
+    border: 1px solid var(--green);
+    padding: 5px 10px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.nav-links a {
+    color: var(--lightest-slate);
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.number {
+    color: var(--green);
+}
+
+.resume-btn {
+    border: 1px solid var(--green);
+    padding: 8px 16px;
+    border-radius: 4px;
+    color: var(--green) !important;
+}
+
+.resume-btn:hover {
+    background: rgba(100, 255, 218, 0.1);
+}
+
+/* Hero Section */
+#hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.big-heading {
+    font-size: clamp(40px, 8vw, 80px);
+    line-height: 1.1;
+    margin: 0;
+}
+
+.text-slate {
+    color: var(--slate);
+    margin-bottom: 20px;
+}
+
+.description {
+    max-width: 540px;
+    margin-top: 20px;
+    margin-bottom: 50px;
+    font-size: 18px;
+}
+
+.cta-btn {
+    padding: 18px 25px;
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 14px;
+}
+
+.cta-btn:hover {
+    background: rgba(100, 255, 218, 0.1);
+}
+
+/* About Section */
+.section-heading {
+    display: flex;
+    align-items: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+    white-space: nowrap;
+}
+
+.section-heading::after {
+    content: "";
+    display: block;
+    width: 300px;
+    height: 1px;
+    background-color: var(--lightest-navy);
+    margin-left: 20px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 50px;
+}
+
+.skills-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    list-style: none;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.skills-list li::before {
+    content: "▹";
+    color: var(--green);
+    margin-right: 10px;
+}
+
+.about-img .img-wrapper {
+    position: relative;
+    border-radius: 5px;
+    background-color: var(--green);
+}
+
+.about-img img {
+    width: 95%;
+    border-radius: 8px;
+    transition: 0.3s;
+    display: block;
+}
+
+.about-img:hover img {
+    filter: none;
+    mix-blend-mode: normal;
+}
+
+/* Stats Section */
+.stat-card {
+    background-color: var(--light-navy);
+    padding: 30px;
+    border-radius: 5px;
+    text-align: center;
+    transition: transform 0.2s;
+    max-width: 400px;
+    margin: 0 auto;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-number {
+    font-size: 60px;
+    font-weight: bold;
+    color: var(--green);
+    margin: 10px 0;
+}
+
+.stat-rank {
+    font-family: var(--font-mono);
+    color: var(--lightest-slate);
+    margin-bottom: 20px;
+}
+
+/* Contact Section */
+.small-center {
+    text-align: center;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.center {
+    text-align: center;
+}
+
+.center-text {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+#contact {
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+/* Side Elements (Fixed Socials) */
+.side-element {
+    position: fixed;
+    bottom: 0;
+    z-index: 10;
+    color: var(--light-slate);
+    display: none; /* Hidden on mobile */
+}
+
+@media (min-width: 768px) {
+    .side-element {
+        display: block;
+    }
+}
+
+.left {
+    left: 40px;
+}
+
+.right {
+    right: 40px;
+}
+
+.side-element ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.side-element .email {
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--light-slate);
+}
+
+.line {
+    width: 1px;
+    height: 90px;
+    background-color: var(--light-slate);
+    margin: 20px auto 0 auto;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--slate);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+    
+    section {
+        padding: 80px 25px;
+    }
+    
+    .nav-links {
+        display: none; /* Hide nav links on mobile for simplicity */
+    }
+}
+/* Schedule Section Styles */
+.table-wrapper {
+    overflow-x: auto; /* Cho phép cuộn ngang trên mobile */
+    border-radius: 8px;
+    box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--light-navy);
+    font-family: var(--font-mono); /* Dùng font code cho số liệu */
+    font-size: 14px;
+    min-width: 600px; /* Đảm bảo bảng không bị nát trên màn hình nhỏ */
+}
+
+.schedule-table th {
+    background-color: var(--lightest-navy);
+    color: var(--green);
+    text-align: left;
+    padding: 15px;
+    font-weight: 600;
+}
+
+.schedule-table td {
+    padding: 15px;
+    color: var(--light-slate);
+    border-bottom: 1px solid var(--lightest-navy);
+    vertical-align: middle;
+}
+
+/* Hiệu ứng hover cho từng dòng */
+.schedule-table tbody tr:hover {
+    background-color: var(--lightest-navy);
+}
+
+/* Tô đậm cột Thứ và Thời gian */
+.day-col {
+    color: var(--white);
+    font-weight: bold;
+    border-right: 1px solid var(--lightest-navy);
+}
+
+.time-col {
+    color: var(--slate);
+    white-space: nowrap; /* Không cho xuống dòng giờ học */
+}
+
+/* Đường kẻ ngăn cách giữa các ngày cho dễ nhìn */
+.row-separator td {
+    border-top: 2px solid var(--navy); 
+}
+
+/* Tag style cho LT (Lý thuyết) và TH (Thực hành) */
+.tag {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tag-orange {
+    background-color: rgba(255, 165, 0, 0.1);
+    color: #ffaa00;
+    border: 1px solid #ffaa00;
+}
+
+.tag-blue {
+    background-color: rgba(100, 255, 218, 0.1);
+    color: var(--green);
+    border: 1px solid var(--green);
+}
+/* Animation Classes */
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease-in-out;
+}
+
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
